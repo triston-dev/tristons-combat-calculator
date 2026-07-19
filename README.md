@@ -9,21 +9,49 @@ A GM encounter-difficulty calculator using the 2014 DMG rules, for dnd5e and sw5
 ## Requirements
 
 - Foundry VTT **v13** (verified on 13.351)
-- The **dnd5e** system, **v5.2 or later** (verified on 5.3.3)
+- The **dnd5e** system, **v5.2 or later** (verified on 5.3.3), or the **sw5e** system
 
 ## Installation
 
-<!-- Private-path modules (module.private.json): keep this section, no manifest URL.
-     Public-path modules (module.public.json): replace with the manifest-URL install flow —
-     see docs/release-and-deploy.md "Public path" and docs/module-anatomy.md Step 7. -->
+In Foundry: **Add-on Modules → Install Module**, paste this manifest URL, and click Install:
 
-This module is not published to the Foundry package repository (no manifest URL). Install it
-manually: upload the module folder or a release zip into `Data/modules/tristons-combat-calculator/` and enable
-it from Setup → Add-on Modules.
+```
+https://github.com/triston-dev/tristons-combat-calculator/releases/latest/download/module.json
+```
+
+Then enable **Triston's Combat Calculator** in your world's **Manage Modules**.
 
 ## Usage
 
-<!-- Describe what the module actually does once it does something. -->
+GM-only. A calculator button appears in the combat tracker header (and under the GM's Settings →
+Combat Calculator menu entry). Opening it reads the active combat — or, if there's no active
+combat, the current scene's tokens — into editable party and monster lists. Add, remove, or
+hand-edit rows (level, CR) and the window recalculates live, showing:
+
+- Party XP thresholds (Easy / Medium / Hard / Deadly), per the 2014 DMG's XP-thresholds-by-level
+  table
+- Raw monster XP (sum of each monster's CR-based XP)
+- The monster-count multiplier, including the DMG's party-size shifts (multiplier steps down for
+  larger parties, up for smaller ones)
+- Adjusted XP (raw XP × multiplier)
+- The difficulty verdict: Trivial, Easy, Medium, Hard, Deadly, or Beyond Deadly (adjusted XP at
+  least twice the Deadly threshold — not an official DMG band, added here for clarity at the high
+  end)
+
+### SW5E support
+
+In an sw5e world, the world setting **Level offset** (Settings → Configure Settings →
+Combat Calculator) defaults to `auto`, which adds +2 to every PC's level before threshold lookup
+(sw5e characters are commonly played several levels "ahead" of the dnd5e XP tables they share).
+In dnd5e worlds `auto` adds +0. Set any integer (e.g. `2`, `0`, `-1`) to override the automatic
+behavior in either system. Adjusted levels never drop below 1.
+
+### Levels above 20
+
+The 2014 DMG's XP threshold tables stop at level 20. For adjusted levels above 20, this module
+extrapolates each threshold band linearly, using that band's own level-19-to-20 increment as the
+per-level step. **This is not official DMG math** — treat high-level results as an estimate, not
+a rules citation.
 
 ## Development
 

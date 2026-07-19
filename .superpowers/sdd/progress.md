@@ -4,6 +4,13 @@
 
 # Triston's Combat Calculator — SDD progress ledger
 
-Plan: <link to the build plan once one exists>
+Plan: task briefs `.superpowers/sdd/task-1-brief.md` through `task-8-brief.md` (no separate standalone build-plan document for this module).
 
 <!-- Append one line per completed task: "Task N: complete (commit <sha>, review clean/approved). <notes>." -->
+Task 1: complete (commits 2076c92..7d792f0, review clean)
+Task 2: complete (commit 7cf0a8b, review clean; minor noted: extra systemId test case optional)
+Task 3: complete (commit cd8029c, review clean; minor noted: parseCr(-0) SameValueZero nit)
+Task 4: complete (commit b9fb4b8, review clean)
+Task 5: complete (commit 57b95e9, review clean)
+Task 6: complete (commit 6ef45c3, review clean; minors noted: unused title context field, _onRender rebinding comment)
+Task 7: complete (commit 17c22fb, review clean)
