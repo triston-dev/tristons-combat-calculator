@@ -82,3 +82,21 @@ export function parseCr(input) {
 export function xpForCr(cr) {
   return XP_BY_CR.get(cr) ?? 0;
 }
+
+// DMG multiplier ladder incl. the half-step below x1 and the step above x4 used
+// by the party-size shift rule.
+const MULTIPLIER_LADDER = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+
+export function encounterMultiplier(monsterCount, partySize) {
+  if (monsterCount <= 0) return 1;
+  let idx;
+  if (monsterCount === 1) idx = 1;
+  else if (monsterCount === 2) idx = 2;
+  else if (monsterCount <= 6) idx = 3;
+  else if (monsterCount <= 10) idx = 4;
+  else if (monsterCount <= 14) idx = 5;
+  else idx = 6;
+  if (partySize > 0 && partySize < 3) idx += 1;
+  else if (partySize >= 6) idx -= 1;
+  return MULTIPLIER_LADDER[Math.min(Math.max(idx, 0), MULTIPLIER_LADDER.length - 1)];
+}
