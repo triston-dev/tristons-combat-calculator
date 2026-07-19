@@ -31,3 +31,20 @@ Hooks.once("init", () => {
 
   console.log(`${MODULE_ID} | loaded`);
 });
+
+// GM-only button in the combat tracker header. v13 CombatTracker is an ApplicationV2 —
+// the hook's second arg is an HTMLElement. Selector fallbacks cover sidebar layout drift;
+// live-verified via /verify-module.
+Hooks.on("renderCombatTracker", (_app, htmlEl) => {
+  if (!game.user.isGM) return;
+  const el = htmlEl instanceof HTMLElement ? htmlEl : htmlEl?.[0];
+  if (!el || el.querySelector(".tcc-tracker-button")) return;
+  const anchor = el.querySelector(".encounter-controls") ?? el.querySelector("header") ?? el;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tcc-tracker-button inline-control icon fas fa-calculator";
+  btn.dataset.tooltip = game.i18n.localize("TCC.CombatCalculator.Title");
+  btn.setAttribute("aria-label", game.i18n.localize("TCC.CombatCalculator.Title"));
+  btn.addEventListener("click", () => CombatCalculatorApp.open());
+  anchor.appendChild(btn);
+});
