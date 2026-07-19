@@ -11,6 +11,15 @@ import { CombatCalculatorApp } from "./apps/combat-calculator.mjs";
 Hooks.once("init", () => {
   // Register world/client settings here.
 
+  game.settings.register(MODULE_ID, "levelOffset", {
+    name: "TCC.Settings.levelOffset.Name",
+    hint: "TCC.Settings.levelOffset.Hint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: "auto"
+  });
+
   game.settings.registerMenu(MODULE_ID, "combatCalculator", {
     name: "TCC.CombatCalculator.Title",
     label: "TCC.CombatCalculator.MenuLabel",

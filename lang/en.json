@@ -8,6 +8,12 @@
     "tcc-combat-calculator": {
       "Count": "Count",
       "ExampleAction": "Example Action"
+    },
+    "Settings": {
+      "levelOffset": {
+        "Name": "Level offset",
+        "Hint": "Levels added to each PC for threshold lookup. \"auto\" = +2 in SW5E worlds, +0 otherwise. Any integer (e.g. 2, 0, -1) overrides auto."
+      }
     }
   }
 }

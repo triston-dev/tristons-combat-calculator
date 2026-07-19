@@ -100,3 +100,38 @@ export function encounterMultiplier(monsterCount, partySize) {
   else if (partySize >= 6) idx -= 1;
   return MULTIPLIER_LADDER[Math.min(Math.max(idx, 0), MULTIPLIER_LADDER.length - 1)];
 }
+
+export function evaluateEncounter({ party = [], monsters = [], levelOffset = 0 }) {
+  const adjustedLevels = party.map((p) => adjustLevel(p.level ?? 1, levelOffset));
+  const rawXP = monsters.reduce((sum, m) => sum + (Number(m.xp) || 0), 0);
+  const monsterCount = monsters.length;
+
+  if (adjustedLevels.length === 0 || monsterCount === 0) {
+    return {
+      empty: true, adjustedLevels, rawXP, monsterCount,
+      partyThresholds: { easy: 0, medium: 0, hard: 0, deadly: 0 },
+      multiplier: 1, adjustedXP: 0, band: null
+    };
+  }
+
+  const partyThresholds = adjustedLevels.reduce((acc, lvl) => {
+    const t = thresholdsForLevel(lvl);
+    return {
+      easy: acc.easy + t.easy, medium: acc.medium + t.medium,
+      hard: acc.hard + t.hard, deadly: acc.deadly + t.deadly
+    };
+  }, { easy: 0, medium: 0, hard: 0, deadly: 0 });
+
+  const multiplier = encounterMultiplier(monsterCount, adjustedLevels.length);
+  const adjustedXP = rawXP * multiplier;
+
+  let band;
+  if (adjustedXP >= partyThresholds.deadly * 2) band = "beyond-deadly";
+  else if (adjustedXP >= partyThresholds.deadly) band = "deadly";
+  else if (adjustedXP >= partyThresholds.hard) band = "hard";
+  else if (adjustedXP >= partyThresholds.medium) band = "medium";
+  else if (adjustedXP >= partyThresholds.easy) band = "easy";
+  else band = "trivial";
+
+  return { empty: false, adjustedLevels, partyThresholds, rawXP, monsterCount, multiplier, adjustedXP, band };
+}
