@@ -1,0 +1,13 @@
+{
+  "TCC": {
+    "CombatCalculator": {
+      "Title": "Combat Calculator",
+      "MenuLabel": "Combat Calculator",
+      "MenuHint": "Open the Combat Calculator window."
+    },
+    "tcc-combat-calculator": {
+      "Count": "Count",
+      "ExampleAction": "Example Action"
+    }
+  }
+}
