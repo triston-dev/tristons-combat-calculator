@@ -54,3 +54,31 @@ export function resolveLevelOffset(settingValue, systemId) {
   const n = parseInt(settingValue, 10);
   return Number.isNaN(n) ? 0 : n;
 }
+
+// 2014 DMG "Experience Points by Challenge Rating".
+const XP_BY_CR = new Map([
+  [0, 10], [0.125, 25], [0.25, 50], [0.5, 100],
+  [1, 200], [2, 450], [3, 700], [4, 1100], [5, 1800],
+  [6, 2300], [7, 2900], [8, 3900], [9, 5000], [10, 5900],
+  [11, 7200], [12, 8400], [13, 10000], [14, 11500], [15, 13000],
+  [16, 15000], [17, 18000], [18, 20000], [19, 22000], [20, 25000],
+  [21, 33000], [22, 41000], [23, 50000], [24, 62000], [25, 75000],
+  [26, 90000], [27, 105000], [28, 120000], [29, 135000], [30, 155000]
+]);
+
+export function parseCr(input) {
+  let value;
+  if (typeof input === "number") value = input;
+  else if (typeof input === "string") {
+    const s = input.trim();
+    const frac = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (frac) value = Number(frac[1]) / Number(frac[2]);
+    else if (/^\d+(\.\d+)?$/.test(s)) value = Number(s);
+    else return null;
+  } else return null;
+  return XP_BY_CR.has(value) ? value : null;
+}
+
+export function xpForCr(cr) {
+  return XP_BY_CR.get(cr) ?? 0;
+}
