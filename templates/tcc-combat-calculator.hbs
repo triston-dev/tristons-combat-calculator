@@ -1,12 +1,73 @@
+{{!-- PARTS.body for CombatCalculatorApp. All {{ ... }} tokens here are RUNTIME Handlebars
+    expressions sourced from _prepareContext(); scaffolder substitution is complete. --}}
 <section class="tcc-body">
-  <header class="tcc-header">
-    <h2>{{ title }}</h2>
-  </header>
-
-  <div class="tcc-content">
-    <p>{{localize "TCC.tcc-combat-calculator.Count"}}: {{ exampleValue }}</p>
-    <button type="button" data-action="tccPing">
-      <i class="fas fa-calculator"></i> {{localize "TCC.tcc-combat-calculator.ExampleAction"}}
-    </button>
+  <div class="tcc-toolbar">
+    <button type="button" data-action="tccRefresh"><i class="fas fa-rotate"></i> {{localize "TCC.tcc-combat-calculator.Refresh"}}</button>
+    <span class="tcc-offset">{{localize "TCC.tcc-combat-calculator.Offset"}}: {{ levelOffsetDisplay }}</span>
   </div>
+
+  <div class="tcc-columns">
+    <div class="tcc-list">
+      <h3>{{localize "TCC.tcc-combat-calculator.Party"}}</h3>
+      <table>
+        <thead><tr>
+          <th>{{localize "TCC.tcc-combat-calculator.Name"}}</th>
+          <th>{{localize "TCC.tcc-combat-calculator.Level"}}</th>
+          <th>{{localize "TCC.tcc-combat-calculator.AdjLevel"}}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          {{#each party}}
+          <tr>
+            <td>{{ this.name }}</td>
+            <td><input type="number" min="1" step="1" value="{{ this.level }}" data-edit data-list="party" data-index="{{ this.index }}"></td>
+            <td>{{ this.adjustedLevel }}</td>
+            <td><a data-action="tccRemoveRow" data-list="party" data-index="{{ this.index }}"><i class="fas fa-trash"></i></a></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <button type="button" data-action="tccAddParty"><i class="fas fa-plus"></i> {{localize "TCC.tcc-combat-calculator.AddRow"}}</button>
+    </div>
+
+    <div class="tcc-list">
+      <h3>{{localize "TCC.tcc-combat-calculator.Monsters"}}</h3>
+      <table>
+        <thead><tr>
+          <th>{{localize "TCC.tcc-combat-calculator.Name"}}</th>
+          <th>{{localize "TCC.tcc-combat-calculator.CR"}}</th>
+          <th>{{localize "TCC.tcc-combat-calculator.XP"}}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          {{#each monsters}}
+          <tr class="{{#if this.unknownCr}}tcc-unknown-cr{{/if}}">
+            <td>{{ this.name }}</td>
+            <td><input type="text" value="{{ this.crDisplay }}" data-edit data-list="monsters" data-index="{{ this.index }}"></td>
+            <td>{{ this.xp }}</td>
+            <td><a data-action="tccRemoveRow" data-list="monsters" data-index="{{ this.index }}"><i class="fas fa-trash"></i></a></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <button type="button" data-action="tccAddMonster"><i class="fas fa-plus"></i> {{localize "TCC.tcc-combat-calculator.AddRow"}}</button>
+    </div>
+  </div>
+
+  {{#if result.empty}}
+    <p class="tcc-empty">{{localize "TCC.tcc-combat-calculator.NothingToCalculate"}}</p>
+  {{else}}
+  <div class="tcc-results">
+    <div class="tcc-band tcc-band-{{ result.band }}">{{ bandLabel }}</div>
+    <table>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.ThresholdEasy"}}</th><td>{{ result.partyThresholds.easy }}</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.ThresholdMedium"}}</th><td>{{ result.partyThresholds.medium }}</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.ThresholdHard"}}</th><td>{{ result.partyThresholds.hard }}</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.ThresholdDeadly"}}</th><td>{{ result.partyThresholds.deadly }}</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.RawXP"}}</th><td>{{ result.rawXP }}</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.Multiplier"}}</th><td>&times;{{ result.multiplier }} ({{ result.monsterCount }})</td></tr>
+      <tr><th>{{localize "TCC.tcc-combat-calculator.AdjustedXP"}}</th><td><strong>{{ result.adjustedXP }}</strong></td></tr>
+    </table>
+  </div>
+  {{/if}}
 </section>
