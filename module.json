@@ -21,6 +21,10 @@
           "minimum": "5.2",
           "verified": "5.3.3"
         }
+      },
+      {
+        "id": "sw5e",
+        "type": "system"
       }
     ]
   },
