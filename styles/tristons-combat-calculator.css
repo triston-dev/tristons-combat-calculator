@@ -1,0 +1,21 @@
+/* Starter stylesheet — generalized per docs/module-anatomy.md Step 6 ("styles" capability
+   field), citing both exemplars' single-stylesheet pattern (tristons-transformations
+   styles/ght.css; tristons-loot-generator styles/tlg.css). */
+
+.tcc-body { padding: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.tcc-toolbar { display: flex; align-items: center; gap: 1rem; }
+.tcc-columns { display: flex; gap: 1rem; }
+.tcc-list { flex: 1; }
+.tcc-list table { width: 100%; }
+.tcc-list input { width: 4em; text-align: center; }
+.tcc-unknown-cr input { border-color: var(--color-level-error, #b00); }
+.tcc-results { border-top: 1px solid var(--color-border-light-primary, #999); padding-top: 0.5rem; }
+.tcc-band { font-size: 1.4em; font-weight: bold; text-align: center; padding: 0.25rem; }
+.tcc-band-trivial { color: #7a7a7a; }
+.tcc-band-easy { color: #2e7d32; }
+.tcc-band-medium { color: #558b2f; }
+.tcc-band-hard { color: #ef6c00; }
+.tcc-band-deadly { color: #c62828; }
+.tcc-band-beyond-deadly { color: #7b1fa2; }
+.tcc-empty { font-style: italic; text-align: center; }
+

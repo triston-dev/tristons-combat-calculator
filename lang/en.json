@@ -1,0 +1,45 @@
+{
+  "TCC": {
+    "CombatCalculator": {
+      "Title": "Combat Calculator",
+      "MenuLabel": "Combat Calculator",
+      "MenuHint": "Open the Combat Calculator window."
+    },
+    "tcc-combat-calculator": {
+      "Refresh": "Refresh from combat/scene",
+      "Offset": "Level offset",
+      "Party": "Party",
+      "Monsters": "Monsters",
+      "Name": "Name",
+      "Level": "Level",
+      "AdjLevel": "Adj.",
+      "CR": "CR",
+      "XP": "XP",
+      "AddRow": "Add row",
+      "NewPC": "New PC",
+      "NewMonster": "New monster",
+      "NothingToCalculate": "Add at least one party member and one monster.",
+      "ThresholdEasy": "Easy threshold",
+      "ThresholdMedium": "Medium threshold",
+      "ThresholdHard": "Hard threshold",
+      "ThresholdDeadly": "Deadly threshold",
+      "RawXP": "Monster XP (raw)",
+      "Multiplier": "Multiplier (monsters)",
+      "AdjustedXP": "Adjusted XP"
+    },
+    "Bands": {
+      "trivial": "Trivial",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "deadly": "Deadly",
+      "beyond-deadly": "Beyond Deadly"
+    },
+    "Settings": {
+      "levelOffset": {
+        "Name": "Level offset",
+        "Hint": "Levels added to each PC for threshold lookup. \"auto\" = +2 in SW5E worlds, +0 otherwise. Any integer (e.g. 2, 0, -1) overrides auto."
+      }
+    }
+  }
+}
